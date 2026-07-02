@@ -9,7 +9,7 @@ const navLinks = [
 
 const Navbar: React.FC = () => {
   return (
-    <header className="fixed top-0 left-0 right-0 z-[9999]">
+    <header className="relative z-[9999]">
       {/* outer spacing from screen */}
       <div
         style={{
