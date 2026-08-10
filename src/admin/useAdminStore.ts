@@ -6,9 +6,7 @@ export type Project = {
   category: string;
   name: string;
   tech: string;
-  col1Image1: string;
-  col1Image2: string;
-  col2Image: string;
+  video: string;
 };
 
 export type Service = {

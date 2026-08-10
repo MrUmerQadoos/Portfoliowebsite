@@ -6,9 +6,7 @@ const empty = {
     category: '',
     name: '',
     tech: '',
-    col1Image1: '',
-    col1Image2: '',
-    col2Image: '',
+    video: '',
 };
 
 const Input: React.FC<{
@@ -35,36 +33,6 @@ const Input: React.FC<{
     </div>
 );
 
-const ImagePreview: React.FC<{ url: string; label: string }> = ({ url, label }) => (
-    <div className="flex flex-col gap-1.5">
-        <span
-            className="text-xs font-semibold uppercase tracking-widest"
-            style={{ color: 'rgba(215,226,234,0.5)' }}
-        >
-            {label} Preview
-        </span>
-        <div className="w-full h-28 rounded-xl border border-white/10 overflow-hidden bg-white/[0.02]">
-            {url ? (
-                <img
-                    src={url}
-                    alt="preview"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = 'none';
-                    }}
-                />
-            ) : (
-                <div
-                    className="w-full h-full flex items-center justify-center text-xs"
-                    style={{ color: 'rgba(215,226,234,0.2)' }}
-                >
-                    No image
-                </div>
-            )}
-        </div>
-    </div>
-);
-
 const ProjectForm: React.FC<{
     initial: Omit<Project, 'id'>;
     onSave: (data: Omit<Project, 'id'>) => void;
@@ -86,28 +54,29 @@ const ProjectForm: React.FC<{
 
             <div className="grid grid-cols-1 gap-4">
                 <Input
-                    label="Image 1 URL (Left top)"
-                    value={form.col1Image1}
-                    onChange={set('col1Image1')}
-                    placeholder="https://cloudinary.com/..."
+                    label="Video URL"
+                    value={form.video}
+                    onChange={set('video')}
+                    placeholder="https://example.com/video.mp4"
                 />
-                <ImagePreview url={form.col1Image1} label="Image 1" />
-
-                <Input
-                    label="Image 2 URL (Left bottom)"
-                    value={form.col1Image2}
-                    onChange={set('col1Image2')}
-                    placeholder="https://cloudinary.com/..."
-                />
-                <ImagePreview url={form.col1Image2} label="Image 2" />
-
-                <Input
-                    label="Image 3 URL (Right large)"
-                    value={form.col2Image}
-                    onChange={set('col2Image')}
-                    placeholder="https://cloudinary.com/..."
-                />
-                <ImagePreview url={form.col2Image} label="Image 3" />
+                {form.video && (
+                    <div className="flex flex-col gap-1.5">
+                        <span
+                            className="text-xs font-semibold uppercase tracking-widest"
+                            style={{ color: 'rgba(215,226,234,0.5)' }}
+                        >
+                            Video Preview
+                        </span>
+                        <div className="w-full h-48 rounded-xl border border-white/10 overflow-hidden bg-white/[0.02]">
+                            <video
+                                src={form.video}
+                                className="w-full h-full object-cover"
+                                controls
+                                muted
+                            />
+                        </div>
+                    </div>
+                )}
             </div>
 
             <div className="flex gap-3 pt-2">
@@ -214,25 +183,22 @@ const ProjectManager: React.FC = () => {
                             </div>
                         ) : (
                             <div className="flex items-center gap-4 p-4 sm:p-5">
-                                {/* Preview images */}
-                                <div className="hidden sm:flex gap-2 flex-shrink-0">
-                                    {[project.col1Image1, project.col1Image2, project.col2Image].map((url, i) => (
-                                        <div
-                                            key={i}
-                                            className="w-14 h-14 rounded-xl overflow-hidden border border-white/10 bg-white/[0.02]"
-                                        >
-                                            {url ? (
-                                                <img src={url} alt="" className="w-full h-full object-cover" />
-                                            ) : (
-                                                <div
-                                                    className="w-full h-full flex items-center justify-center text-[10px]"
-                                                    style={{ color: 'rgba(215,226,234,0.2)' }}
-                                                >
-                                                    —
-                                                </div>
-                                            )}
-                                        </div>
-                                    ))}
+                                {/* Video preview */}
+                                <div className="hidden sm:flex flex-shrink-0">
+                                    <div
+                                        className="w-14 h-14 rounded-xl overflow-hidden border border-white/10 bg-white/[0.02]"
+                                    >
+                                        {project.video ? (
+                                            <video src={project.video} className="w-full h-full object-cover" muted />
+                                        ) : (
+                                            <div
+                                                className="w-full h-full flex items-center justify-center text-[10px]"
+                                                style={{ color: 'rgba(215,226,234,0.2)' }}
+                                            >
+                                                —
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
 
                                 {/* Info */}
